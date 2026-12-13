@@ -8,35 +8,35 @@ type VoteOptionsProps = {
   canReset: boolean;
 };
 
-export function VoteOptions(props: VoteOptionsProps) {
+export function VoteOptions({ onVote, onReset, canReset }: VoteOptionsProps) {
   return (
     <div className={styles.container}>
       <button
         type="button"
         className={clsx(styles.button, styles.good)}
-        onClick={() => props.onVote("good")}
+        onClick={() => onVote("good")}
       >
         Good
       </button>
       <button
         type="button"
         className={clsx(styles.button, styles.neutral)}
-        onClick={() => props.onVote("neutral")}
+        onClick={() => onVote("neutral")}
       >
         Neutral
       </button>
       <button
         type="button"
         className={clsx(styles.button, styles.bad)}
-        onClick={() => props.onVote("bad")}
+        onClick={() => onVote("bad")}
       >
         Bad
       </button>
-      {props.canReset && (
+      {canReset && (
         <button
           type="button"
           className={clsx(styles.button, styles.reset)}
-          onClick={props.onReset}
+          onClick={onReset}
         >
           Reset
         </button>
